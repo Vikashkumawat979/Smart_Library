@@ -6,6 +6,7 @@ const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
 
+
 const db = require('./db');
 const { verifyConnection } = require('./config/db');
 const { sendMail, loginConfirmationEmail, upgradeConfirmationEmail, forgotIdEmail } = require('./config/mailer');
@@ -43,6 +44,10 @@ const upload = multer({ storage: storage });
 // Serves the main pages directly
 app.use(express.static(path.join(__dirname, 'frontend')));
 app.use(express.static(__dirname));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'frontend', 'login.html')); 
+});
 
 // Small helper so every route doesn't need its own try/catch boilerplate.
 function asyncRoute(handler) {
