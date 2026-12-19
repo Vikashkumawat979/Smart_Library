@@ -640,7 +640,7 @@
 
             // 4. Fetch Stats, Payments & Logs (Overview Screen)
             function loadDashboardStats() {
-                fetch('3001/api/admin/dashboard')
+                fetch('/api/admin/dashboard')
                     .then(res => res.json())
                     .then(data => {
                         if (data.success) {
@@ -691,7 +691,7 @@
 
             // 5. Fetch Students Directory and Bind Actions
             function loadStudentsDirectory() {
-                fetch('3001/api/admin/users')
+                fetch('/api/admin/users')
                     .then(res => res.json())
                     .then(data => {
                         if (data.success) {
@@ -883,7 +883,7 @@
                     saveBtn.disabled = true;
                     saveBtn.textContent = "Saving...";
 
-                    fetch('h3001/api/admin/users/update', {
+                    fetch('/api/admin/users/update', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ userId, name, phone, email, selectedSeat, slot, plan, idProofType, address })
@@ -977,7 +977,7 @@
 
             // 7. Load Books Inventory & Filter Search Logic
             function loadBooksInventory() {
-                fetch('3001/api/books')
+                fetch('/api/books')
                     .then(res => res.json())
                     .then(data => {
                         if (data.success) {
